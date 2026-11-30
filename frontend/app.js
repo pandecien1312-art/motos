@@ -1,7 +1,7 @@
 // Si abres el frontend desde el mismo servidor Express (http://localhost:3000), puedes usar '/api/v1'
 const API_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
   ? 'http://localhost:3000/api/v1'
-  : 'https://pc-store-wbxg.onrender.com/api/v1'; // Cambia esta URL cuando despliegues el nuevo backend en Render
+  : 'https://motos-api-gabriel-salcedo.onrender.com/api/v1'; // Cambia esta URL cuando despliegues el nuevo backend en Render
 
 let currentCategory = '';
 let cachedItems = [];
