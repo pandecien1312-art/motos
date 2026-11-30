@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skate & BMX Store - Gestión de Catálogo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Skate & BMX Store</h1>
+    <span class="subtitle">Catálogo de Patinetas y Bicicletas BMX</span>
+  </header>
+
+  <main class="container">
+    <section class="catalog-section">
+      <!-- Formulario de Creación / Edición -->
+      <div class="card form-card">
+        <h2 id="formTitle">Agregar Patineta o Bicicleta BMX</h2>
+        <form id="patinetaForm">
+          <input type="hidden" id="editIdInput" />
+
+          <div class="form-row">
+            <input type="text" id="nameInput" placeholder="Nombre (Ej. Skate Pro 8.0 / BMX Sunday)" required />
+            <input type="number" id="priceInput" placeholder="Precio (COP)" min="1" required />
+            <select id="categoryInput" required>
+              <option value="patinetas">Patinetas</option>
+              <option value="bicicletas-bmx">Bicicletas BMX</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <input type="text" id="brandInput" placeholder="Marca (Opcional, ej. Element, Sunday)" />
+            <input type="text" id="wheelSizeInput" placeholder="Tamaño rueda (Opcional, ej. 54mm / 20&quot;)" />
+            <input type="text" id="materialInput" placeholder="Material (Opcional, ej. Maple / Cromoly)" />
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="submitBtn" class="btn-primary">Guardar</button>
+            <button type="button" id="cancelEditBtn" class="btn-secondary hidden">Cancelar Edición</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Filtros por Categoría -->
+      <div class="filter-bar">
+        <button class="filter-btn active" data-category="">Todos</button>
+        <button class="filter-btn" data-category="patinetas">Patinetas</button>
+        <button class="filter-btn" data-category="bicicletas-bmx">Bicicletas BMX</button>
+      </div>
+
+      <!-- Grid de Patinetas y BMX -->
+      <div id="patinetasGrid" class="patinetas-grid"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
