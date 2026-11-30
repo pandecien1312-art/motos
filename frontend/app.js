@@ -9,7 +9,8 @@ let cachedItems = [];
 const formatCOP = (value) =>
   new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(value);
 
-const formatCategoryLabel = (cat) => (cat === 'bicicletas-bmx' ? 'Bicicleta BMX' : 'Patineta');
+const formatCategoryLabel = (cat) =>
+  cat === 'bicicletas-bmx' ? 'Urbana / Doble Propósito' : 'Deportiva / Naked';
 
 // --- LISTAR ---
 async function loadPatinetas(category = '') {
@@ -20,7 +21,7 @@ async function loadPatinetas(category = '') {
 
   const grid = document.getElementById('patinetasGrid');
   if (!cachedItems.length) {
-    grid.innerHTML = '<p class="empty-msg">No hay patinetas ni bicicletas BMX registradas en esta categoría.</p>';
+    grid.innerHTML = '<p class="empty-msg">No hay motos registradas en esta categoría.</p>';
     return;
   }
 
@@ -33,8 +34,8 @@ async function loadPatinetas(category = '') {
           <h3 style="margin-top: 0.5rem;">${item.name}</h3>
           <ul class="specs-list">
             ${item.brand ? `<li><strong>Marca:</strong> ${item.brand}</li>` : ''}
-            ${item.wheelSize ? `<li><strong>Rueda:</strong> ${item.wheelSize}</li>` : ''}
-            ${item.material ? `<li><strong>Material:</strong> ${item.material}</li>` : ''}
+            ${item.wheelSize ? `<li><strong>Cilindraje:</strong> ${item.wheelSize}</li>` : ''}
+            ${item.material ? `<li><strong>Año / Motor:</strong> ${item.material}</li>` : ''}
           </ul>
         </div>
         <div>
@@ -105,7 +106,7 @@ function startEdit(id) {
 function resetForm() {
   document.getElementById('patinetaForm').reset();
   document.getElementById('editIdInput').value = '';
-  document.getElementById('formTitle').textContent = 'Agregar Patineta o Bicicleta BMX';
+  document.getElementById('formTitle').textContent = 'Agregar Moto';
   document.getElementById('submitBtn').textContent = 'Guardar';
   document.getElementById('cancelEditBtn').classList.add('hidden');
 }
@@ -114,7 +115,7 @@ document.getElementById('cancelEditBtn').addEventListener('click', resetForm);
 
 // --- ELIMINAR ---
 async function deletePatineta(id) {
-  if (!confirm('¿Eliminar este registro del catálogo?')) return;
+  if (!confirm('¿Eliminar esta moto del catálogo?')) return;
   const res = await fetch(`${API_URL}/patineta/${id}`, { method: 'DELETE' });
   if (res.ok) {
     if (document.getElementById('editIdInput').value === id) resetForm();

@@ -3,36 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Skate & BMX Store - Gestión de Catálogo</title>
+  <title>Motos Store - Gestión de Catálogo</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header>
-    <h1>Skate & BMX Store</h1>
-    <span class="subtitle">Catálogo de Patinetas y Bicicletas BMX</span>
+    <h1>Motos Store</h1>
+    <span class="subtitle">Catálogo de Motos</span>
   </header>
 
   <main class="container">
     <section class="catalog-section">
       <!-- Formulario de Creación / Edición -->
       <div class="card form-card">
-        <h2 id="formTitle">Agregar Patineta o Bicicleta BMX</h2>
+        <h2 id="formTitle">Agregar Moto</h2>
         <form id="patinetaForm">
           <input type="hidden" id="editIdInput" />
 
           <div class="form-row">
-            <input type="text" id="nameInput" placeholder="Nombre (Ej. Skate Pro 8.0 / BMX Sunday)" required />
+            <input type="text" id="nameInput" placeholder="Nombre o modelo (Ej. Yamaha MT-03 / Pulsar NS200)" required />
             <input type="number" id="priceInput" placeholder="Precio (COP)" min="1" required />
             <select id="categoryInput" required>
-              <option value="patinetas">Patinetas</option>
-              <option value="bicicletas-bmx">Bicicletas BMX</option>
+              <option value="patinetas">Deportiva / Naked</option>
+              <option value="bicicletas-bmx">Urbana / Doble Propósito</option>
             </select>
           </div>
 
           <div class="form-row">
-            <input type="text" id="brandInput" placeholder="Marca (Opcional, ej. Element, Sunday)" />
-            <input type="text" id="wheelSizeInput" placeholder="Tamaño rueda (Opcional, ej. 54mm / 20&quot;)" />
-            <input type="text" id="materialInput" placeholder="Material (Opcional, ej. Maple / Cromoly)" />
+            <input type="text" id="brandInput" placeholder="Marca (Opcional, ej. Yamaha, Bajaj)" />
+            <input type="text" id="wheelSizeInput" placeholder="Cilindraje (Opcional, ej. 321cc / 200cc)" />
+            <input type="text" id="materialInput" placeholder="Año o motor (Opcional, ej. 2025 / 4T)" />
           </div>
 
           <div class="form-actions">
@@ -45,11 +45,11 @@
       <!-- Filtros por Categoría -->
       <div class="filter-bar">
         <button class="filter-btn active" data-category="">Todos</button>
-        <button class="filter-btn" data-category="patinetas">Patinetas</button>
-        <button class="filter-btn" data-category="bicicletas-bmx">Bicicletas BMX</button>
+        <button class="filter-btn" data-category="patinetas">Deportiva / Naked</button>
+        <button class="filter-btn" data-category="bicicletas-bmx">Urbana / Doble Propósito</button>
       </div>
 
-      <!-- Grid de Patinetas y BMX -->
+      <!-- Grid de Motos -->
       <div id="patinetasGrid" class="patinetas-grid"></div>
     </section>
   </main>
