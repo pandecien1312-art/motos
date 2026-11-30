@@ -6,29 +6,30 @@
 }
 
 body {
-  background-color: #0f172a;
-  color: #f8fafc;
+  background-color: #111317;
+  color: #f3f4f6;
   min-height: 100vh;
 }
 
 header {
-  background-color: #1e293b;
+  background-color: #181b22;
   padding: 1rem 2rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid #334155;
+  border-bottom: 1px solid #2a2f3a;
   flex-wrap: wrap;
   gap: 1rem;
 }
 
 header h1 {
-  color: #38bdf8;
+  color: #f97316;
   font-size: 1.5rem;
+  letter-spacing: -0.02em;
 }
 
 .subtitle {
-  color: #94a3b8;
+  color: #9ca3af;
   font-size: 0.95rem;
 }
 
@@ -39,8 +40,8 @@ header h1 {
 }
 
 .card {
-  background-color: #1e293b;
-  border: 1px solid #334155;
+  background-color: #181b22;
+  border: 1px solid #2a2f3a;
   border-radius: 10px;
   padding: 1.5rem;
 }
@@ -48,7 +49,7 @@ header h1 {
 .form-card h2 {
   margin-bottom: 1rem;
   font-size: 1.15rem;
-  color: #e2e8f0;
+  color: #e5e7eb;
 }
 
 form {
@@ -77,17 +78,18 @@ form {
 }
 
 input, select {
-  background-color: #0f172a;
-  border: 1px solid #475569;
-  color: #f8fafc;
+  background-color: #111317;
+  border: 1px solid #374151;
+  color: #f3f4f6;
   padding: 0.6rem 0.8rem;
   border-radius: 6px;
   outline: none;
   width: 100%;
+  transition: border-color 0.2s;
 }
 
 input:focus, select:focus {
-  border-color: #38bdf8;
+  border-color: #f97316;
 }
 
 button {
@@ -96,11 +98,15 @@ button {
   border-radius: 6px;
   cursor: pointer;
   font-weight: 600;
-  transition: opacity 0.2s;
+  transition: transform 0.15s, opacity 0.2s;
 }
 
 button:hover {
-  opacity: 0.9;
+  opacity: 0.92;
+}
+
+button:active {
+  transform: scale(0.99);
 }
 
 .hidden {
@@ -108,18 +114,18 @@ button:hover {
 }
 
 .btn-primary {
-  background-color: #38bdf8;
-  color: #0f172a;
+  background-color: #f97316;
+  color: #111317;
 }
 
 .btn-secondary {
-  background-color: #334155;
-  color: #f8fafc;
+  background-color: #2a2f3a;
+  color: #f3f4f6;
 }
 
 .btn-edit {
-  background-color: #f59e0b;
-  color: #0f172a;
+  background-color: #eab308;
+  color: #111317;
 }
 
 .btn-delete {
@@ -135,15 +141,15 @@ button:hover {
 }
 
 .filter-btn {
-  background-color: #1e293b;
-  color: #94a3b8;
-  border: 1px solid #334155;
+  background-color: #181b22;
+  color: #9ca3af;
+  border: 1px solid #2a2f3a;
 }
 
 .filter-btn.active {
-  background-color: #38bdf8;
-  color: #0f172a;
-  border-color: #38bdf8;
+  background-color: #f97316;
+  color: #111317;
+  border-color: #f97316;
 }
 
 .patinetas-grid {
@@ -153,20 +159,26 @@ button:hover {
 }
 
 .patineta-card {
-  background-color: #1e293b;
-  border: 1px solid #334155;
+  background-color: #181b22;
+  border: 1px solid #2a2f3a;
   border-radius: 10px;
   padding: 1.2rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 0.85rem;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.patineta-card:hover {
+  border-color: #4b5563;
+  transform: translateY(-2px);
 }
 
 .badge {
   display: inline-block;
   font-size: 0.75rem;
-  padding: 0.2rem 0.6rem;
+  padding: 0.2rem 0.65rem;
   border-radius: 999px;
   text-transform: uppercase;
   font-weight: 700;
@@ -174,29 +186,33 @@ button:hover {
 }
 
 .badge.patinetas {
-  background-color: rgba(56, 189, 248, 0.15);
-  color: #38bdf8;
+  background-color: rgba(249, 115, 22, 0.16);
+  color: #fb923c;
 }
 
 .badge.bicicletas-bmx {
-  background-color: rgba(168, 85, 247, 0.15);
-  color: #c084fc;
+  background-color: rgba(59, 130, 246, 0.16);
+  color: #60a5fa;
 }
 
 .specs-list {
   list-style: none;
   font-size: 0.85rem;
-  color: #94a3b8;
+  color: #9ca3af;
   margin-top: 0.5rem;
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
 }
 
+.specs-list strong {
+  color: #d1d5db;
+}
+
 .patineta-price {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #4ade80;
+  color: #34d399;
 }
 
 .patineta-actions {
@@ -210,7 +226,7 @@ button:hover {
 }
 
 .empty-msg {
-  color: #64748b;
+  color: #6b7280;
   text-align: center;
   padding: 2rem 0;
   grid-column: 1 / -1;
